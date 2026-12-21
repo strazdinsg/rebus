@@ -40,17 +40,17 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
   "pnpm": {
     "overrides": {
-      "tar": "^8.1.12",
+      "tar": "^8.1.10",
       "sequelize>uuid": "^11.1.1",
       "@tsoa/cli>glob": "^15.0.9",
       "@tsoa/cli>ts-deepmerge": "^8.0.0",
-      "@tsoa/cli>minimatch": "^11.0.20"
+      "@tsoa/cli>minimatch": "^11.0.8"
     }
   }
 }
