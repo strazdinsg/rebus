@@ -1,0 +1,7 @@
+packages:
+  - "."
+
+# Dependencies allowed to run install scripts (pnpm 10+)
+allowBuilds:
+  esbuild: true
+  msw: false

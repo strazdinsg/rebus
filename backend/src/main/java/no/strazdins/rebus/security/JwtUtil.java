@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class JwtUtil {
-  @Value("${jwt_secret_key}")
+  @Value("${rebus.jwt-secret-key}")
   private String secretKey;
   /**
    * Key inside JWT token where roles are stored.

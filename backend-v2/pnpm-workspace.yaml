@@ -1,0 +1,15 @@
+packages:
+  - "."
+
+# Dependencies allowed to run install scripts (pnpm 10+)
+allowBuilds:
+  sqlite3: true
+
+# Overrides for vulnerable transitive dependencies. pnpm 10+ reads them from here,
+# pnpm 9 (used in CI) from package.json "pnpm.overrides": keep both in sync.
+overrides:
+  "tar": "^8.1.10"
+  "sequelize>uuid": "^11.1.1"
+  "@tsoa/cli>glob": "^15.0.9"
+  "@tsoa/cli>ts-deepmerge": "^8.0.0"
+  "@tsoa/cli>minimatch": "^11.0.8"

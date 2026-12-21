@@ -65,9 +65,9 @@ public class TestDataInitializer {
       return;
     }
     log.info("Creating users, adminPin: {}, userPin: {}", adminPin, userPin);
-    userRepository.save(new User(1, adminName, adminPin, true));
-    userRepository.save(new User(2, userName, userPin, false));
-    userRepository.save(new User(3, "John", "6677", false));
+    userRepository.save(new User(adminName, adminPin, true));
+    userRepository.save(new User(userName, userPin, false));
+    userRepository.save(new User("John", "6677", false));
   }
 
   private void createDefaultAnswers() {

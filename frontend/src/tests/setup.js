@@ -1,15 +1,12 @@
-import { expect, afterEach, beforeAll, afterAll } from "vitest";
+import { afterEach, beforeAll, afterAll } from "vitest";
 import { cleanup } from "@testing-library/react";
-import * as matchers from "@testing-library/jest-dom/matchers";
+// Adds jest-dom matchers (toBeInTheDocument, etc.) to vitest's expect
+import "@testing-library/jest-dom/vitest";
 import { setupServer } from "msw/node";
 import { handlers } from "./apiRequestMocks";
 
 // Set up MSW (Mock Service Worker) for API requests
 export const server = setupServer(...handlers);
-server.listen();
-
-// Setup for vitest and React testing library
-expect.extend(matchers);
 
 beforeAll(() => {
   server.listen();

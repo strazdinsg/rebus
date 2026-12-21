@@ -16,7 +16,11 @@
     "jsx": "react-jsx",
     "outDir": "./dist",
     "rootDir": "./src",
-    "types": ["vitest/globals", "vitest/importMeta"]
+    "types": [
+      "vitest/globals",
+      "vitest/importMeta",
+      "@testing-library/jest-dom/vitest"
+    ]
   },
   "include": ["src"],
   "exclude": ["node_modules"]

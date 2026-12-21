@@ -1,7 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-import { TsoaRoute, fetchMiddlewares, ExpressTemplateService } from '@tsoa/runtime';
+import type { TsoaRoute } from '@tsoa/runtime';
+import {  fetchMiddlewares, ExpressTemplateService } from '@tsoa/runtime';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { ChallengeController } from './../features/challenges/challengeController';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
@@ -93,19 +94,19 @@ export function RegisterRoutes(app: Router) {
 
 
     
+        const argsChallengeController_getChallenges: Record<string, TsoaRoute.ParameterSchema> = {
+        };
         app.get('/challenges',
             ...(fetchMiddlewares<RequestHandler>(ChallengeController)),
             ...(fetchMiddlewares<RequestHandler>(ChallengeController.prototype.getChallenges)),
 
             async function ChallengeController_getChallenges(request: ExRequest, response: ExResponse, next: any) {
-            const args: Record<string, TsoaRoute.ParameterSchema> = {
-            };
 
             // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 
             let validatedArgs: any[] = [];
             try {
-                validatedArgs = templateService.getValidatedArgs({ args, request, response });
+                validatedArgs = templateService.getValidatedArgs({ args: argsChallengeController_getChallenges, request, response });
 
                 const controller = new ChallengeController();
 
@@ -122,20 +123,20 @@ export function RegisterRoutes(app: Router) {
             }
         });
         // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsAnswerController_getAllAnswers: Record<string, TsoaRoute.ParameterSchema> = {
+        };
         app.get('/answers',
             authenticateMiddleware([{"jwt":["ROLE_ADMIN"]}]),
             ...(fetchMiddlewares<RequestHandler>(AnswerController)),
             ...(fetchMiddlewares<RequestHandler>(AnswerController.prototype.getAllAnswers)),
 
             async function AnswerController_getAllAnswers(request: ExRequest, response: ExResponse, next: any) {
-            const args: Record<string, TsoaRoute.ParameterSchema> = {
-            };
 
             // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 
             let validatedArgs: any[] = [];
             try {
-                validatedArgs = templateService.getValidatedArgs({ args, request, response });
+                validatedArgs = templateService.getValidatedArgs({ args: argsAnswerController_getAllAnswers, request, response });
 
                 const controller = new AnswerController();
 
@@ -152,21 +153,21 @@ export function RegisterRoutes(app: Router) {
             }
         });
         // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsAnswerController_getMyAnswers: Record<string, TsoaRoute.ParameterSchema> = {
+                request: {"in":"request","name":"request","required":true,"dataType":"object"},
+        };
         app.get('/answers/my',
             authenticateMiddleware([{"jwt":["ROLE_USER"]}]),
             ...(fetchMiddlewares<RequestHandler>(AnswerController)),
             ...(fetchMiddlewares<RequestHandler>(AnswerController.prototype.getMyAnswers)),
 
             async function AnswerController_getMyAnswers(request: ExRequest, response: ExResponse, next: any) {
-            const args: Record<string, TsoaRoute.ParameterSchema> = {
-                    request: {"in":"request","name":"request","required":true,"dataType":"object"},
-            };
 
             // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 
             let validatedArgs: any[] = [];
             try {
-                validatedArgs = templateService.getValidatedArgs({ args, request, response });
+                validatedArgs = templateService.getValidatedArgs({ args: argsAnswerController_getMyAnswers, request, response });
 
                 const controller = new AnswerController();
 
@@ -183,24 +184,24 @@ export function RegisterRoutes(app: Router) {
             }
         });
         // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsAnswerController_postAnswer: Record<string, TsoaRoute.ParameterSchema> = {
+                userId: {"in":"path","name":"userId","required":true,"dataType":"double"},
+                challengeId: {"in":"path","name":"challengeId","required":true,"dataType":"double"},
+                answer: {"in":"body","name":"answer","required":true,"ref":"SimpleAnswerDto"},
+                request: {"in":"request","name":"request","required":true,"dataType":"object"},
+        };
         app.post('/answers/:challengeId/:userId',
             authenticateMiddleware([{"jwt":["ROLE_USER"]}]),
             ...(fetchMiddlewares<RequestHandler>(AnswerController)),
             ...(fetchMiddlewares<RequestHandler>(AnswerController.prototype.postAnswer)),
 
             async function AnswerController_postAnswer(request: ExRequest, response: ExResponse, next: any) {
-            const args: Record<string, TsoaRoute.ParameterSchema> = {
-                    userId: {"in":"path","name":"userId","required":true,"dataType":"double"},
-                    challengeId: {"in":"path","name":"challengeId","required":true,"dataType":"double"},
-                    answer: {"in":"body","name":"answer","required":true,"ref":"SimpleAnswerDto"},
-                    request: {"in":"request","name":"request","required":true,"dataType":"object"},
-            };
 
             // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 
             let validatedArgs: any[] = [];
             try {
-                validatedArgs = templateService.getValidatedArgs({ args, request, response });
+                validatedArgs = templateService.getValidatedArgs({ args: argsAnswerController_postAnswer, request, response });
 
                 const controller = new AnswerController();
 
