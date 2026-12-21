@@ -271,9 +271,6 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/ErrorResponseDto"
-								},
-								"examples": {
-									"Example 1": {}
 								}
 							}
 						}
@@ -306,9 +303,6 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/ErrorResponseDto"
-								},
-								"examples": {
-									"Example 1": {}
 								}
 							}
 						}
@@ -348,9 +342,6 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/ErrorResponseDto"
-								},
-								"examples": {
-									"Example 1": {}
 								}
 							}
 						}
@@ -390,9 +381,6 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/ErrorResponseDto"
-								},
-								"examples": {
-									"Example 1": {}
 								}
 							}
 						}
@@ -403,9 +391,6 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/ErrorResponseDto"
-								},
-								"examples": {
-									"Example 1": {}
 								}
 							}
 						}
