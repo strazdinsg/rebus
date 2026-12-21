@@ -17,13 +17,13 @@ import org.springframework.web.multipart.MultipartFile;
  */
 @Service
 public class AzureBlobService {
-  @Value("${azure.storage.connection-string}")
+  @Value("${rebus.azure-storage.connection-string}")
   private String connectionString;
 
-  @Value("${azure.storage.container-name}")
+  @Value("${rebus.azure-storage.container-name}")
   private String containerName;
 
-  @Value("${azure.storage.account-name}")
+  @Value("${rebus.azure-storage.account-name}")
   private String accountName;
 
   private final Logger logger = Logger.getLogger(this.getClass().getSimpleName());

@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import no.strazdins.rebus.dto.AuthenticationRequest;
 import no.strazdins.rebus.dto.HttpResponseDto;
@@ -52,9 +52,9 @@ public class TestHelper {
       return;
     }
     log.info("Creating users");
-    userRepository.save(new User(1, ADMIN_USERNAME, "1234", true));
-    userRepository.save(new User(2, USER_USERNAME, "5678", false));
-    userRepository.save(new User(3, ANOTHER_USER_USERNAME, "1357", false));
+    userRepository.save(new User(ADMIN_USERNAME, "1234", true));
+    userRepository.save(new User(USER_USERNAME, "5678", false));
+    userRepository.save(new User(ANOTHER_USER_USERNAME, "1357", false));
   }
 
   public void createDefaultChallenges() {
@@ -207,9 +207,9 @@ public class TestHelper {
    * @param responseClass The expected class of response `data` field
    * @param <T>           The expected class of response `data` field
    * @return The parsed date from the response
-   * @throws JsonProcessingException if the response cannot be parsed
+   * @throws JacksonException if the response cannot be parsed
    */
-  public <T> T parseResponse(String response, Class<T> responseClass) throws JsonProcessingException {
+  public <T> T parseResponse(String response, Class<T> responseClass) throws JacksonException {
     HttpResponseDto<T> responseDto = objectMapper.readValue(response,
         objectMapper.getTypeFactory().constructParametricType(
             HttpResponseDto.class, responseClass
@@ -220,7 +220,7 @@ public class TestHelper {
     return responseDto.data();
   }
 
-  public String toJson(Object o) throws JsonProcessingException {
+  public String toJson(Object o) throws JacksonException {
     return objectMapper.writeValueAsString(o);
   }
 }

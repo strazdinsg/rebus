@@ -21,7 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
@@ -44,13 +44,13 @@ class AnswerServiceTests {
   private static final int SINGLE_ANSWER_CHALLENGE_ID = 3;
   private static final int NO_ANSWER_CHALLENGE_ID = 4;
 
-  @MockBean
+  @MockitoBean
   private AnswerRepository answerRepository;
 
-  @MockBean
+  @MockitoBean
   private UserRepository userRepository;
 
-  @MockBean
+  @MockitoBean
   private ChallengeRepository challengeRepository;
 
   @Autowired

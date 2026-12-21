@@ -5,16 +5,16 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import lombok.extern.slf4j.Slf4j;
 import no.strazdins.rebus.model.User;
 import no.strazdins.rebus.services.AzureBlobService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
@@ -32,7 +32,7 @@ class ImageControllerTests {
   private static final String IMAGE_URL = "https://example.com/pictures/123.jpg";
   private static final String TEST_IMAGE_PATH = "src/test/resources/cat.jpg";
 
-  @MockBean
+  @MockitoBean
   private AzureBlobService azureBlobService;
 
   @Autowired
@@ -99,7 +99,7 @@ class ImageControllerTests {
   }
 
   private void expectImageUrlInResponse(ResultActions response)
-      throws UnsupportedEncodingException, JsonProcessingException {
+      throws UnsupportedEncodingException, JacksonException {
     String responseBody = response.andReturn().getResponse().getContentAsString();
     String imageUrl = testHelper.parseResponse(responseBody, String.class);
     assertEquals(IMAGE_URL, imageUrl);

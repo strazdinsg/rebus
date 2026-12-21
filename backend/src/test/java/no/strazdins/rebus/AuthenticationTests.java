@@ -1,6 +1,6 @@
 package no.strazdins.rebus;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import no.strazdins.rebus.dto.AuthenticationRequest;
 import no.strazdins.rebus.dto.AuthenticationResponse;
 import no.strazdins.rebus.model.User;
@@ -8,7 +8,7 @@ import no.strazdins.rebus.security.JwtUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
@@ -124,14 +124,14 @@ class AuthenticationTests {
 
 
   private void expectTokenReturnedForUser(User user, String responseBody)
-      throws JsonProcessingException {
+      throws JacksonException {
     AuthenticationResponse response = testHelper.parseResponse(responseBody, AuthenticationResponse.class);
     String jwtToken = response.jwt();
     assertNotNull(jwtToken);
     assertTrue(jwtUtil.validateToken(jwtToken, user.getId()));
   }
 
-  private String getAuthBodyForPin(String pin) throws JsonProcessingException {
+  private String getAuthBodyForPin(String pin) throws JacksonException {
     AuthenticationRequest authenticationRequest = new AuthenticationRequest(pin);
     return testHelper.toJson(authenticationRequest);
   }
