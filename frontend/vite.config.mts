@@ -1,4 +1,4 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -21,14 +21,11 @@ export default defineConfig({
   },
   build: {
     outDir: "build",
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         format: "esm",
       },
     },
-  },
-  esbuild: {
-    target: "esnext",
   },
   test: {
     includeSource: ["src/**/*.{js,ts}"],

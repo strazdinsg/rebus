@@ -9,7 +9,7 @@ export default defineConfig({
       target: "src/api-v1/endpoints",
       schemas: "src/api-v1/models",
       client: "axios",
-      prettier: true,
+      formatter: "prettier",
       override: {
         mutator: {
           path: "src/api-v1/apiClient.ts",
@@ -32,7 +32,7 @@ export default defineConfig({
       target: "src/api-v2/endpoints",
       schemas: "src/api-v2/models",
       client: "axios",
-      prettier: true,
+      formatter: "prettier",
       override: {
         mutator: {
           path: "src/api-v2/apiClient.ts",
